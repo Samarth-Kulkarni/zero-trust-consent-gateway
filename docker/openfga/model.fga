@@ -1,0 +1,10 @@
+model
+  schema 1.1
+
+type user
+
+type app
+
+type financial_resource
+  relations
+    define can_access: [user, app]

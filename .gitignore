@@ -1,0 +1,23 @@
+# Non-code / internal project docs, demo scripts, diagrams, sprint plans, and reports
+docs/
+scratch/
+PROJECT_ROADMAP.md
+CONCEPTS_AND_TERMINOLOGY_GUIDE.md
+*.docx
+*.pptx
+
+# Build & dependency artifacts
+frontend/node_modules/
+frontend/dist/
+backend/gateway-api/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+**/__pycache__/
+*.py[cod]
+*.class
+
+# Environment, IDE, and OS files
+.env
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

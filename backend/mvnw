@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -e
+
+MAVEN_VERSION="3.9.9"
+WRAPPER_DIR="$HOME/.m2/wrapper/dists/apache-maven-$MAVEN_VERSION"
+MAVEN_HOME="$WRAPPER_DIR/apache-maven-$MAVEN_VERSION"
+MVN_BIN="$MAVEN_HOME/bin/mvn"
+
+if [ ! -x "$MVN_BIN" ]; then
+  echo "Downloading Maven $MAVEN_VERSION..."
+  mkdir -p "$WRAPPER_DIR"
+  curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MAVEN_VERSION/apache-maven-$MAVEN_VERSION-bin.zip" -o "$WRAPPER_DIR/mvn.zip"
+  unzip -q -o "$WRAPPER_DIR/mvn.zip" -d "$WRAPPER_DIR"
+  rm -f "$WRAPPER_DIR/mvn.zip"
+  chmod +x "$MVN_BIN"
+fi
+
+exec "$MVN_BIN" "$@"

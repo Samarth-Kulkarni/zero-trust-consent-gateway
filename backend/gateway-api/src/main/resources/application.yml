@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-api
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/consent_gateway}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8085/realms/consent-gateway}
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8085/realms/consent-gateway/protocol/openid-connect/certs}
+
+openfga:
+  base-url: ${OPENFGA_BASE_URL:http://localhost:8082}
+  store-id: ${OPENFGA_STORE_ID:}
+  model-id: ${OPENFGA_MODEL_ID:}
+
+ai-engine:
+  base-url: ${AI_ENGINE_BASE_URL:http://localhost:8000}
+
+logging:
+  level:
+    com.zerotrust.gateway: DEBUG
+    org.springframework.security: INFO
